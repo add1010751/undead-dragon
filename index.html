@@ -648,7 +648,7 @@
     </div>
     <div style="margin-left: auto; text-align: right;">
         <div class="footer-updated">最後更新日期：2026/12/26</div>
-        <div class="footer-updated">累積瀏覽：<span id="visit-count">--</span></div>
+        <div class="footer-updated">累積瀏覽：<span id="busuanzi_page_uv">載入中...</span></div>
     </div>
 </div>
 
@@ -1072,28 +1072,9 @@ function renderScoreRulesUI() {
 renderScoreRulesUI();
 initCalc();
 </script>
-<script>
-// --- 累積瀏覽人數 (GoatCounter) ---
-const GOATCOUNTER_CODE = 'add1010751';
-
-if (GOATCOUNTER_CODE !== 'null') {
-    const base = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
-
-    // 記錄本次瀏覽
-    const tracker = document.createElement('script');
-    tracker.async = true;
-    tracker.src = 'https://gc.zgo.at/count.js';
-    tracker.dataset.goatcounter = `${base}/count`;
-    document.body.appendChild(tracker);
-
-    // 讀取本頁累積數字
-    fetch(`${base}/counter/${encodeURIComponent(location.pathname)}.json`)
-        .then(res => res.ok ? res.json() : Promise.reject(res.status))
-        .then(data => {
-            document.getElementById('visit-count').textContent = data.count;
-        })
-        .catch(err => console.warn('瀏覽人數讀取失敗:', err));
-}
+<script
+  src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"
+  defer>
 </script>
 </body>
 </html>
