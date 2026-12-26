@@ -274,10 +274,243 @@
         border-color: #666;
     }
 
+    /* 伸縮式選單通用樣式 */
+    .score-accordion-panel {
+        width: 100%;
+        max-width: 900px;
+        margin-top: 20px;
+        background: var(--panel-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .accordion-toggle-btn {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-main);
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 0;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+
+    .accordion-toggle-btn:hover {
+        background: rgba(0, 229, 255, 0.1);
+        color: var(--primary-color);
+    }
+
+    /* 預設關閉（隱藏內容） */
+    .accordion-content {
+        display: none;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.25);
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* --- 計算機專屬樣式 --- */
+    .calc-score-board {
+        background: linear-gradient(180deg, rgba(30,30,38,0.9) 0%, rgba(20,20,25,0.9) 100%);
+        border: 1px solid var(--primary-color);
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+        border-radius: 12px;
+        padding: 15px 30px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .calc-score-label {
+        font-size: 0.85rem;
+        color: var(--primary-color);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+    }
+
+    #calc-total {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1;
+        text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    }
+
+    #calc-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 15px;
+        width: 100%;
+    }
+
+    .calc-option-card {
+        background: var(--slot-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .calc-option-card:hover {
+        border-color: #555;
+    }
+
+    .calc-option-card.active {
+        border-color: var(--primary-color);
+        background-color: rgba(0, 229, 255, 0.05);
+    }
+
+    .calc-option-label {
+        font-size: 0.9rem;
+        color: var(--text-sub);
+        margin-bottom: 8px;
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    .calc-select-wrapper {
+        position: relative;
+    }
+
+    .calc-select-wrapper select {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 0.9rem;
+        background-color: var(--bg-color);
+        color: #fff;
+        border: 1px solid #444;
+        border-radius: 6px;
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+        transition: border-color 0.2s;
+    }
+
+    .calc-select-wrapper select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+    }
+
+    .calc-select-wrapper::after {
+        content: '▼';
+        font-size: 0.7rem;
+        color: #888;
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .calc-option-card select:focus-visible, .accordion-toggle-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+
+    .score-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 15px;
+    }
+
+    .score-card {
+        background: var(--slot-bg);
+        border-radius: 8px;
+        padding: 12px 15px;
+        border: 1px solid var(--border-color);
+    }
+
+    .score-card-header {
+        color: var(--primary-color);
+        font-size: 0.95rem;
+        font-weight: bold;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+    }
+
+    .score-card-rules {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .score-rule-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--text-sub);
+    }
+
+    .score-rule-val {
+        color: #fff;
+    }
+
+    .score-rule-pts {
+        color: var(--accent-color);
+        font-weight: bold;
+        font-family: 'Consolas', monospace;
+    }
+
+    /* 底部連結區塊 */
+    .footer-links {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        max-width: 900px;
+        padding: 0 2px;
+    }
+
+    .footer-left {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .footer-separator {
+        color: #888;
+    }
+
+    .footer-updated {
+        margin-left: auto;
+        text-align: right;
+    }
+
+    .footer-updated {
+        color: #666;
+        font-size: 0.85rem;
+    }
+
+    .footer-links a {
+        color: #666;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+        color: #a0a0b0;
+        text-decoration: underline;
+    }
+
     /* RWD */
     @media (max-width: 768px) {
         .container { grid-template-columns: 1fr; }
         .weapon-panel { min-height: auto; }
+        .footer-links { flex-wrap: wrap; gap: 8px; }
+        .score-cards-grid, #calc-options { grid-template-columns: 1fr; }
     }
 </style>
 </head>
@@ -339,7 +572,13 @@
             <div class="settings-row">
                 <span>幣值匯率 (100T)</span>
                 <div>
-                    <input id="ed-multiplier" type="number" step="0.1" value="5"> 億
+                    <input id="ed-multiplier" type="number" step="0.1" value="10"> 億
+                </div>
+            </div>
+            <div class="settings-row">
+                <span>目標分數</span>
+                <div>
+                    <input id="target-score" type="number" step="0.5" value="25"> 分
                 </div>
             </div>
         </div>
@@ -349,16 +588,65 @@
             <button class="btn-roll" onclick="wrapAction(getRandomOptions)">
                 🎲 單次變換
             </button>
-            <button class="btn-search" onclick="wrapAction(findTargetOptions)">
-                🔍 搜尋 27分以上
-            </button>
-            <button class="btn-search-high" onclick="wrapAction(findTargetOptions2)">
-                ⚡ 搜尋 30分以上 (耗時)
+            <button class="btn-search" onclick="wrapAction(findCustomTargetOptions)">
+                🔍 搜尋目標分數
             </button>
             <button class="btn-reset" onclick="resetSimulation()">
                 🔄 重置模擬
             </button>
         </div>
+    </div>
+</div>
+
+<!-- 屬性評分明細（預設關閉） -->
+<div class="score-accordion-panel">
+    <button class="accordion-toggle-btn" onclick="toggleScoreMenu()">
+        <span>屬性評分明細</span>
+        <span id="accordion-arrow">▼</span>
+    </button>
+    <div id="accordion-content" class="accordion-content">
+        <div id="score-cards-container" class="score-cards-grid">
+            <!-- 評分規則由 JavaScript 動態生成 -->
+        </div>
+    </div>
+</div>
+
+<!-- 屬性評分計算器（預設關閉） -->
+<div class="score-accordion-panel" style="margin-top: 20px;">
+    <button class="accordion-toggle-btn" onclick="toggleCalcMenu()">
+        <span>屬性評分手動計算機</span>
+        <span id="calc-accordion-arrow">▼</span>
+    </button>
+    <div id="calc-accordion-content" class="accordion-content">
+        <div class="calc-score-board">
+            <div class="calc-score-label">計算機總分 (Total Score)</div>
+            <div id="calc-total">0.0</div>
+        </div>
+        
+        <div id="calc-options">
+            <!-- 下拉選單卡片將由 JavaScript 動態生成 -->
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn-reset" id="calcResetBtn" style="margin-top: 0; padding: 10px 24px;">
+                ↺ 重置屬性計算器
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 底部來源超連結 -->
+<div class="footer-links">
+    <div class="footer-left">
+        <a class="footer-source" href="https://m.elsword.nexon.com/news/probability/310" target="_blank" rel="noopener noreferrer">機率來源</a>
+        <span class="footer-separator">｜</span>
+        <a class="footer-old" href="https://add1010751.github.io/Nebulon-Suit-Armor/" target="_blank" rel="noopener noreferrer">內布隆防具模擬</a>
+        <span class="footer-separator">｜</span>
+        <a class="footer-old" href="https://add1010751.github.io/ice-simulator/" target="_blank" rel="noopener noreferrer">冰機模擬</a>
+    </div>
+    <div style="margin-left: auto; text-align: right;">
+        <div class="footer-updated">最後更新日期：2026/12/26</div>
+        <div class="footer-updated">累積瀏覽：<span id="visit-count">--</span></div>
     </div>
 </div>
 
@@ -424,114 +712,114 @@ const options = [
 
 // 評分表
 const scoreTable = [
-["武器強化數值每1，物理/魔法攻擊力", 0.8, 5],
-["武器強化數值每1，物理/魔法攻擊力", 0.9, 6],
-["武器強化數值每1，物理/魔法攻擊力", 1.0, 6.5],
-["武器強化數值每1，物理/魔法攻擊力", 1.1, 7],
-["武器強化數值每1，物理/魔法攻擊力", 1.2, 7.5],
-["武器強化數值每1，物理/魔法攻擊力", 1.3, 8],
-["武器強化數值每1，物理/魔法攻擊力", 1.4, 9],
 ["武器強化數值每1，物理/魔法攻擊力", 1.5, 9.5],
+["武器強化數值每1，物理/魔法攻擊力", 1.4, 9],
+["武器強化數值每1，物理/魔法攻擊力", 1.3, 8],
+["武器強化數值每1，物理/魔法攻擊力", 1.2, 7.5],
+["武器強化數值每1，物理/魔法攻擊力", 1.1, 7],
+["武器強化數值每1，物理/魔法攻擊力", 1.0, 6.5],
+["武器強化數值每1，物理/魔法攻擊力", 0.9, 6],
+["武器強化數值每1，物理/魔法攻擊力", 0.8, 5],
 
-["武器強化數值每1，所有技能傷害", 0.8, 4.5],
-["武器強化數值每1，所有技能傷害", 0.9, 5],
-["武器強化數值每1，所有技能傷害", 1.0, 5.5],
-["武器強化數值每1，所有技能傷害", 1.1, 6.5],
-["武器強化數值每1，所有技能傷害", 1.2, 7],
-["武器強化數值每1，所有技能傷害", 1.3, 7.5],
-["武器強化數值每1，所有技能傷害", 1.4, 8],
 ["武器強化數值每1，所有技能傷害", 1.5, 8.5],
+["武器強化數值每1，所有技能傷害", 1.4, 8],
+["武器強化數值每1，所有技能傷害", 1.3, 7.5],
+["武器強化數值每1，所有技能傷害", 1.2, 7],
+["武器強化數值每1，所有技能傷害", 1.1, 6.5],
+["武器強化數值每1，所有技能傷害", 1.0, 5.5],
+["武器強化數值每1，所有技能傷害", 0.9, 5],
+["武器強化數值每1，所有技能傷害", 0.8, 4.5],
 
-["武器強化數值每1，物理/魔法攻擊力等級", 0.8, 4],
-["武器強化數值每1，物理/魔法攻擊力等級", 0.9, 4.5],
-["武器強化數值每1，物理/魔法攻擊力等級", 1.0, 5],
-["武器強化數值每1，物理/魔法攻擊力等級", 1.1, 5.5],
-["武器強化數值每1，物理/魔法攻擊力等級", 1.2, 6],
-["武器強化數值每1，物理/魔法攻擊力等級", 1.3, 6.5],
-["武器強化數值每1，物理/魔法攻擊力等級", 1.4, 7],
 ["武器強化數值每1，物理/魔法攻擊力等級", 1.5, 7.5],
+["武器強化數值每1，物理/魔法攻擊力等級", 1.4, 7],
+["武器強化數值每1，物理/魔法攻擊力等級", 1.3, 6.5],
+["武器強化數值每1，物理/魔法攻擊力等級", 1.2, 6],
+["武器強化數值每1，物理/魔法攻擊力等級", 1.1, 5.5],
+["武器強化數值每1，物理/魔法攻擊力等級", 1.0, 5],
+["武器強化數值每1，物理/魔法攻擊力等級", 0.9, 4.5],
+["武器強化數值每1，物理/魔法攻擊力等級", 0.8, 4],
 
-["武器強化數值每1，致命一擊傷害", 0.8, 4],
-["武器強化數值每1，致命一擊傷害", 0.9, 4.5],
-["武器強化數值每1，致命一擊傷害", 1.0, 5],
-["武器強化數值每1，致命一擊傷害", 1.1, 5.5],
-["武器強化數值每1，致命一擊傷害", 1.2, 6],
-["武器強化數值每1，致命一擊傷害", 1.3, 6.5],
-["武器強化數值每1，致命一擊傷害", 1.4, 7],
 ["武器強化數值每1，致命一擊傷害", 1.5, 7.5],
+["武器強化數值每1，致命一擊傷害", 1.4, 7],
+["武器強化數值每1，致命一擊傷害", 1.3, 6.5],
+["武器強化數值每1，致命一擊傷害", 1.2, 6],
+["武器強化數值每1，致命一擊傷害", 1.1, 5.5],
+["武器強化數值每1，致命一擊傷害", 1.0, 5],
+["武器強化數值每1，致命一擊傷害", 0.9, 4.5],
+["武器強化數值每1，致命一擊傷害", 0.8, 4],
 
-["物理/魔法攻擊力", 6, 3],
-["物理/魔法攻擊力", 7, 3.5],
-["物理/魔法攻擊力", 8, 4],
-["物理/魔法攻擊力", 9, 4.5],
-["物理/魔法攻擊力", 10, 5.5],
-["物理/魔法攻擊力", 11, 6],
-["物理/魔法攻擊力", 12, 6.5],
 ["物理/魔法攻擊力", 13, 7],
+["物理/魔法攻擊力", 12, 6.5],
+["物理/魔法攻擊力", 11, 6],
+["物理/魔法攻擊力", 10, 5.5],
+["物理/魔法攻擊力", 9, 4.5],
+["物理/魔法攻擊力", 8, 4],
+["物理/魔法攻擊力", 7, 3.5],
+["物理/魔法攻擊力", 6, 3],
 
-["所有技能傷害增加", 8, 4],
-["所有技能傷害增加", 9, 4.5],
-["所有技能傷害增加", 10, 4.5],
-["所有技能傷害增加", 11, 5],
-["所有技能傷害增加", 12, 6],
 ["所有技能傷害增加", 13, 6.5],
+["所有技能傷害增加", 12, 6],
+["所有技能傷害增加", 11, 5],
+["所有技能傷害增加", 10, 4.5],
+["所有技能傷害增加", 9, 4.5],
+["所有技能傷害增加", 8, 4],
 
-["物理/魔法攻擊力等級", 6, 2],
-["物理/魔法攻擊力等級", 7, 2.5],
-["物理/魔法攻擊力等級", 8, 3],
-["物理/魔法攻擊力等級", 9, 3.5],
-["物理/魔法攻擊力等級", 10, 4],
-["物理/魔法攻擊力等級", 11, 4.5],
-["物理/魔法攻擊力等級", 12, 5],
 ["物理/魔法攻擊力等級", 13, 5.5],
+["物理/魔法攻擊力等級", 12, 5],
+["物理/魔法攻擊力等級", 11, 4.5],
+["物理/魔法攻擊力等級", 10, 4],
+["物理/魔法攻擊力等級", 9, 3.5],
+["物理/魔法攻擊力等級", 8, 3],
+["物理/魔法攻擊力等級", 7, 2.5],
+["物理/魔法攻擊力等級", 6, 2],
 
-["致命一擊傷害", 6, 2.5],
-["致命一擊傷害", 7, 3],
-["致命一擊傷害", 8, 3.5],
-["致命一擊傷害", 9, 3.5],
-["致命一擊傷害", 10, 4],
-["致命一擊傷害", 11, 4.5],
-["致命一擊傷害", 12, 5],
 ["致命一擊傷害", 13, 5.5],
+["致命一擊傷害", 12, 5],
+["致命一擊傷害", 11, 4.5],
+["致命一擊傷害", 10, 4],
+["致命一擊傷害", 9, 3.5],
+["致命一擊傷害", 8, 3.5],
+["致命一擊傷害", 7, 3],
+["致命一擊傷害", 6, 2.5],
 
-["兩極化：攻擊/被擊傷害", 6, 4],
-["兩極化：攻擊/被擊傷害", 7, 4.5],
-["兩極化：攻擊/被擊傷害", 8, 5],
-["兩極化：攻擊/被擊傷害", 9, 6],
-["兩極化：攻擊/被擊傷害", 10, 6.5],
-["兩極化：攻擊/被擊傷害", 11, 7],
 ["兩極化：攻擊/被擊傷害", 12, 8],
+["兩極化：攻擊/被擊傷害", 11, 7],
+["兩極化：攻擊/被擊傷害", 10, 6.5],
+["兩極化：攻擊/被擊傷害", 9, 6],
+["兩極化：攻擊/被擊傷害", 8, 5],
+["兩極化：攻擊/被擊傷害", 7, 4.5],
+["兩極化：攻擊/被擊傷害", 6, 4],
 
-["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 6, 4],
-["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 7, 4.5],
-["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 8, 5],
-["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 9, 6],
-["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 10, 6.5],
-["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 11, 7],
 ["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 12, 8],
+["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 11, 7],
+["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 10, 6.5],
+["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 9, 6],
+["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 8, 5],
+["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 7, 4.5],
+["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", 6, 4],
 
-["強烈技能傷害增加", 8, 3],
-["強烈技能傷害增加", 9, 3.5],
-["強烈技能傷害增加", 10, 4],
-["強烈技能傷害增加", 11, 4.5],
-["強烈技能傷害增加", 12, 5],
 ["強烈技能傷害增加", 13, 5.5],
+["強烈技能傷害增加", 12, 5],
+["強烈技能傷害增加", 11, 4.5],
+["強烈技能傷害增加", 10, 4],
+["強烈技能傷害增加", 9, 3.5],
+["強烈技能傷害增加", 8, 3],
 
-["超越技能傷害增加", 8, 3],
-["超越技能傷害增加", 9, 3.5],
-["超越技能傷害增加", 10, 4],
-["超越技能傷害增加", 11, 4.5],
-["超越技能傷害增加", 12, 5],
 ["超越技能傷害增加", 13, 5.5],
+["超越技能傷害增加", 12, 5],
+["超越技能傷害增加", 11, 4.5],
+["超越技能傷害增加", 10, 4],
+["超越技能傷害增加", 9, 3.5],
+["超越技能傷害增加", 8, 3],
 
-["給予Boss傷害增加", 8, 2.5],
-["給予Boss傷害增加", 9, 3],
-["給予Boss傷害增加", 10, 3.5],
-["給予Boss傷害增加", 11, 4],
-["給予Boss傷害增加", 12, 4],
-["給予Boss傷害增加", 13, 4.5],
-["給予Boss傷害增加", 14, 4.5],
 ["給予Boss傷害增加", 15, 5],
+["給予Boss傷害增加", 14, 4.5],
+["給予Boss傷害增加", 13, 4.5],
+["給予Boss傷害增加", 12, 4],
+["給予Boss傷害增加", 11, 4],
+["給予Boss傷害增加", 10, 3.5],
+["給予Boss傷害增加", 9, 3],
+["給予Boss傷害增加", 8, 2.5],
 ];
 
 // --- 介面更新函式 ---
@@ -626,7 +914,18 @@ function getRandomOptions() {
 }
 
 // 核心邏輯 - 搜尋
-function findTargetOptions() {
+function findCustomTargetOptions() {
+    const targetScore = parseFloat(document.getElementById('target-score').value);
+    // 4 個不同屬性可達到的最高總分
+    const maxScore = [...new Set(scoreTable.map(row => row[0]))]
+        .map(name => Math.max(...scoreTable.filter(row => row[0] === name).map(row => row[2])))
+        .sort((a, b) => b - a)
+        .slice(0, 4)
+        .reduce((sum, v) => sum + v, 0);
+    if (isNaN(targetScore) || targetScore > maxScore) {
+        alert(`請輸入 ${maxScore} 分以下的目標分數。`);
+        return;
+    }
     clickCount = 0;
     let localSearchCount = 0;
     
@@ -657,7 +956,7 @@ function findTargetOptions() {
                 </div>`;
         });
 
-        if (totalScore >= 27) {
+        if (totalScore >= targetScore) {
             document.getElementById('result').innerHTML = tempHTML;
             clickCount += localSearchCount;
             updateStatsUI(clickCount, totalScore);
@@ -665,53 +964,7 @@ function findTargetOptions() {
         }
 
         if (localSearchCount > 10000000) {
-            alert("模擬超過 1,000 萬次仍未達成條件。");
-            clickCount += localSearchCount;
-            updateStatsUI(clickCount, 0);
-            break;
-        }
-    }
-}
-
-function findTargetOptions2() {
-    clickCount = 0;
-    let localSearchCount = 0;
-    
-    while (true) {
-        localSearchCount++;
-        let selected = [];
-        while (selected.length < 4) selected.push(weightedRandom(selected));
-
-        let totalScore = 0;
-        let tempHTML = "";
-
-        selected.forEach(index => {
-            let opt = options[index];
-            let val = Math.random() * (opt[2] - opt[1]) + opt[1];
-            val = opt[3] ? parseFloat(val.toFixed(1)) : Math.round(val);
-            let score = getScore(opt[0], val);
-            totalScore += score;
-
-            let colorStyle = "";
-            if (val === opt[1]) colorStyle = "color: var(--min-stat-color);";
-            else if (val === opt[2]) colorStyle = "color: var(--max-stat-color); text-shadow: 0 0 5px rgba(79, 195, 247, 0.5);";
-
-            tempHTML += `
-                <div class="option-slot">
-                    <span class="option-name" style="${colorStyle}">${formatOptionDisplay(opt[0], val)}</span>
-                    <span class="score-tag">${score} 分</span>
-                </div>`;
-        });
-
-        if (totalScore >= 30) {
-            document.getElementById('result').innerHTML = tempHTML;
-            clickCount += localSearchCount;
-            updateStatsUI(clickCount, totalScore);
-            break;
-        }
-
-        if (localSearchCount > 10000000) {
-            alert("模擬超過 1,000 萬次仍未達成條件。");
+            alert("模擬超過 1,000 萬次仍未達成條件，請嘗試降低目標分數。");
             clickCount += localSearchCount;
             updateStatsUI(clickCount, 0);
             break;
@@ -730,6 +983,114 @@ function resetSimulation() {
         <div class="option-slot"><span style="color:var(--text-sub)">尚未鑑定</span></div>
         <div class="option-slot"><span style="color:var(--text-sub)">尚未鑑定</span></div>
     `;
+}
+// --- 屬性評分手動計算機 ---
+// [scoreTable 內的名稱, 計算機顯示名稱]
+const calcItems = [
+    ["武器強化數值每1，物理/魔法攻擊力", "武器強化數值每1，物理/魔法攻擊力%"],
+    ["武器強化數值每1，物理/魔法攻擊力等級", "武器強化數值每1，物理/魔法攻擊力等級"],
+    ["武器強化數值每1，所有技能傷害", "武器強化數值每1，所有技能傷害增加"],
+    ["武器強化數值每1，致命一擊傷害", "武器強化數值每1，致命一擊傷害增加"],
+    ["兩極化：攻擊/被擊傷害", "兩極化：攻擊/被擊傷害增加"],
+    ["根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害", "根據攻擊時給予的傷害量的n%，在3秒內給予持續傷害"],
+    ["物理/魔法攻擊力", "物理/魔法攻擊力%"],
+    ["物理/魔法攻擊力等級", "物理/魔法攻擊力等級"],
+    ["所有技能傷害增加", "所有技能傷害增加"],
+    ["致命一擊傷害", "致命一擊傷害增加"],
+    ["強烈技能傷害增加", "強烈技能傷害增加"],
+    ["超越技能傷害增加", "超越技能傷害增加"],
+    ["給予Boss傷害增加", "給予Boss傷害增加"]
+];
+
+function toggleCalcMenu() {
+    const content = document.getElementById('calc-accordion-content');
+    const open = content.style.display !== 'block';
+    content.style.display = open ? 'block' : 'none';
+    document.getElementById('calc-accordion-arrow').textContent = open ? '▲' : '▼';
+}
+
+function initCalc() {
+    const container = document.getElementById('calc-options');
+    calcItems.forEach(([key, title]) => {
+        const card = document.createElement('div');
+        card.className = 'calc-option-card';
+        card.innerHTML = `
+            <label class="calc-option-label">${title}</label>
+            <div class="calc-select-wrapper">
+                <select class="calc-select" aria-label="${title}">
+                    <option value="">請選擇數值...</option>
+                </select>
+            </div>`;
+        const select = card.querySelector('select');
+        scoreTable.filter(row => row[0] === key).forEach(([, value, score]) => {
+            select.add(new Option(`${value} ➜ ${score} 分`, score));
+        });
+        select.addEventListener('change', () => {
+            card.classList.toggle('active', select.value !== '');
+            calcTotalScore();
+        });
+        container.appendChild(card);
+    });
+
+    document.getElementById('calcResetBtn').onclick = () => {
+        document.querySelectorAll('.calc-select').forEach(sel => sel.value = '');
+        document.querySelectorAll('.calc-option-card').forEach(card => card.classList.remove('active'));
+        calcTotalScore();
+    };
+}
+
+function calcTotalScore() {
+    let total = 0;
+    document.querySelectorAll('.calc-select').forEach(sel => total += parseFloat(sel.value || 0));
+    document.getElementById('calc-total').textContent = total.toFixed(1);
+}
+
+// --- 屬性評分明細 ---
+function toggleScoreMenu() {
+    const content = document.getElementById('accordion-content');
+    const open = content.style.display !== 'block';
+    content.style.display = open ? 'block' : 'none';
+    document.getElementById('accordion-arrow').textContent = open ? '▲' : '▼';
+}
+
+function renderScoreRulesUI() {
+    document.getElementById('score-cards-container').innerHTML = calcItems.map(([key, title]) => `
+        <div class="score-card">
+            <div class="score-card-header">${title}</div>
+            <div class="score-card-rules">
+                ${scoreTable.filter(row => row[0] === key).map(([, value, score]) => `
+                    <div class="score-rule-item">
+                        <span class="score-rule-val">${value}</span>
+                        <span class="score-rule-pts">${score} 分</span>
+                    </div>`).join('')}
+            </div>
+        </div>`).join('');
+}
+
+renderScoreRulesUI();
+initCalc();
+</script>
+<script>
+// --- 累積瀏覽人數 (GoatCounter) ---
+const GOATCOUNTER_CODE = 'add1010751';
+
+if (GOATCOUNTER_CODE !== '你的代碼') {
+    const base = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
+
+    // 記錄本次瀏覽
+    const tracker = document.createElement('script');
+    tracker.async = true;
+    tracker.src = 'https://gc.zgo.at/count.js';
+    tracker.dataset.goatcounter = `${base}/count`;
+    document.body.appendChild(tracker);
+
+    // 讀取本頁累積數字
+    fetch(`${base}/counter/${encodeURIComponent(location.pathname)}.json`)
+        .then(res => res.ok ? res.json() : Promise.reject(res.status))
+        .then(data => {
+            document.getElementById('visit-count').textContent = data.count;
+        })
+        .catch(err => console.warn('瀏覽人數讀取失敗:', err));
 }
 </script>
 </body>
