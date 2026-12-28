@@ -463,60 +463,77 @@
         font-family: 'Consolas', monospace;
     }
 
-    /* 底部連結區塊 */
-    .footer-links {
-        margin-top: 25px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        max-width: 900px;
-        padding: 0 2px;
-    }
+    
 
-    .footer-left {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 8px;
-    }
 
-    .footer-separator {
-        color: #888;
-    }
 
-    .footer-updated {
-        margin-left: auto;
-        text-align: right;
-    }
 
-    .footer-updated {
-        color: #666;
-        font-size: 0.85rem;
-    }
 
-    .footer-links a {
-        color: #666;
-        text-decoration: none;
-        font-size: 0.85rem;
-        transition: color 0.2s;
-    }
 
-    .footer-links a:hover {
-        color: #a0a0b0;
-        text-decoration: underline;
-    }
 
     /* RWD */
     @media (max-width: 768px) {
         .container { grid-template-columns: 1fr; }
         .weapon-panel { min-height: auto; }
-        .footer-links { flex-wrap: wrap; gap: 8px; }
         .score-cards-grid, #calc-options { grid-template-columns: 1fr; }
     }
+    /* ===== 上方導覽列與底部資訊 ===== */
+    .top-nav { --n-bg: #1e1e26; --n-card: #2a2a35; --n-line: #333340; --n-ink: #e0e0e0; --n-hi: #00e5ff;
+        align-self: stretch; background: var(--n-bg); border-bottom: 1px solid var(--n-line); box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+    .top-nav * { box-sizing: border-box; }
+    .top-nav-inner { max-width: 1280px; margin: 0 auto; padding: 3px 11px; display: flex; justify-content: center; }
+    .top-nav .mobile-nav-toggle { display: none; width: 100%; margin: 0; padding: 6px 12px; border: 1px solid var(--n-line); border-radius: 8px;
+        background: var(--n-card); color: var(--n-ink); font-size: 1rem; line-height: 1.2; cursor: pointer; box-shadow: none; }
+    .top-nav-links { display: flex; align-items: center; justify-content: safe center; gap: 10px; overflow-x: auto; scrollbar-width: thin; width: 100%; padding: 5px; }
+    .top-nav .nav-link-card { flex: 1 0 auto; max-width: 220px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 8px 14px;
+        background: var(--n-card); border: 1px solid transparent; border-radius: 8px; color: var(--n-ink); text-decoration: none;
+        font-size: 0.9rem; font-weight: 500; line-height: 1.5; white-space: nowrap; transition: border-color 0.2s, transform 0.15s; }
+    .top-nav .nav-link-card:hover { border-color: var(--n-hi); transform: translateY(-1px); }
+    .top-nav .nav-link-card img { width: 26px; height: 26px; margin: 0; border-radius: 6px; object-fit: cover; background: #000; flex-shrink: 0; }
+    .top-nav a:focus-visible, .top-nav button:focus-visible { outline: 2px solid var(--n-hi); outline-offset: 2px; }
+    .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; width: 100%; margin-top: 24px; padding: 0 2px; font-size: 0.85rem; line-height: 1.6; color: #777; }
+    .site-footer > :last-child { margin-left: auto; text-align: right; }
+    @media (max-width: 768px) {
+        .top-nav-inner { flex-direction: column; gap: 8px; padding: 8px 12px; }
+        .top-nav .mobile-nav-toggle { display: block; }
+        .top-nav-links { display: none; flex-direction: column; align-items: stretch; gap: 8px; overflow-x: visible; padding: 0; }
+        .top-nav.is-open .top-nav-links { display: flex; }
+        .top-nav .nav-link-card { max-width: none; justify-content: flex-start; }
+    }
+    body { justify-content: flex-start; }
+    .top-nav { margin: -20px -20px 24px; }
+    .site-footer { max-width: 900px; }
 </style>
 </head>
 <body>
+
+<div class="top-nav" id="top-nav">
+    <div class="top-nav-inner">
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="top-nav-links" aria-label="展開連結選單">▾</button>
+        <nav class="top-nav-links" id="top-nav-links" aria-label="其他模擬器與機率來源">
+            <a class="nav-link-card" href="https://m.elsword.nexon.com/news/probability/310" target="_blank" rel="noopener noreferrer">
+                <img src="https://github.com/add1010751/ice-simulator/blob/main/image/%E8%98%BF%E8%94%94.png?raw=true" alt="">
+                <span>機率來源</span>
+            </a>
+            <a class="nav-link-card" href="https://add1010751.github.io/Nebulon-Suit-Armor/" target="_blank" rel="noopener noreferrer">
+                <img src="https://github.com/add1010751/Nebulon-Suit-Armor/blob/main/%E9%98%B2%E5%85%B7%E5%B1%AC%E6%80%A7%E8%AE%8A%E6%8F%9B%E7%9F%B3.webp?raw=true" alt="">
+                <span>內布隆防具</span>
+            </a>
+            <a class="nav-link-card" href="https://add1010751.github.io/Artifact-Equipment-Effect-Transmute/" target="_blank" rel="noopener noreferrer">
+                <img src="https://github.com/add1010751/Artifact-Equipment-Effect-Transmute/blob/main/%E8%AE%8A%E6%8F%9B%E7%9F%B3.png?raw=true" alt="">
+                <span>迷鏡山谷</span>
+            </a>
+            <a class="nav-link-card" href="https://add1010751.github.io/Elsword_Strengthen/" target="_blank" rel="noopener noreferrer">
+                <img src="https://github.com/add1010751/Elsword_Strengthen/blob/main/%E7%A5%9E%E8%81%96%E5%AE%88%E8%AD%B7%E7%9F%B3.png?raw=true" alt="">
+                <span>強化模擬</span>
+            </a>
+            <a class="nav-link-card" href="https://add1010751.github.io/ice-simulator/" target="_blank" rel="noopener noreferrer">
+                <img src="https://github.com/add1010751/ice-simulator/blob/main/image/IceBurners/%E7%A7%98%E5%AE%B4%E5%81%87%E9%9D%A2.png?raw=true" alt="">
+                <span>冰機模擬</span>
+            </a>
+        </nav>
+    </div>
+</div>
 
 <div class="container">
     <!-- 左側：武器面板 -->
@@ -638,20 +655,9 @@
 </div>
 
 <!-- 底部來源超連結 -->
-<div class="footer-links">
-    <div class="footer-left">
-        <a class="footer-source" href="https://m.elsword.nexon.com/news/probability/310" target="_blank" rel="noopener noreferrer">機率來源</a>
-        <span class="footer-separator">｜</span>
-        <a class="footer-old" href="https://add1010751.github.io/Nebulon-Suit-Armor/" target="_blank" rel="noopener noreferrer">內布隆防具模擬</a>
-        <span class="footer-separator">｜</span>
-        <a class="footer-old" href="https://add1010751.github.io/ice-simulator/" target="_blank" rel="noopener noreferrer">冰機模擬</a>
-		<span class="footer-separator">｜</span>
-        <a class="footer-old" href="https://add1010751.github.io/Elsword_Strengthen/" target="_blank" rel="noopener noreferrer">強化模擬</a>
-    </div>
-    <div style="margin-left: auto; text-align: right;">
-        <div class="footer-updated">最後更新日期：2026/12/27</div>
-        <div class="footer-updated">累積瀏覽：<span id="busuanzi_page_uv">載入中...</span></div>
-    </div>
+<div class="site-footer">
+    <div>累積瀏覽：<span id="busuanzi_page_uv">載入中...</span></div>
+    <div>最後更新日期：2026/12/29</div>
 </div>
 
 <script>
@@ -1077,6 +1083,18 @@ initCalc();
 <script
   src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"
   defer>
+</script>
+<script>
+(() => {
+    const nav = document.getElementById('top-nav');
+    const btn = document.getElementById('mobile-nav-toggle');
+    btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? '收起連結選單' : '展開連結選單');
+        btn.textContent = open ? '▴' : '▾';
+    });
+})();
 </script>
 </body>
 </html>
