@@ -87,6 +87,48 @@
         color: var(--text-sub);
     }
 
+
+    .weapon-image-button {
+        display:block; padding:0; cursor:pointer; flex:0 0 64px;
+        background-position:center; background-size:cover;
+        transition:transform .15s, box-shadow .15s;
+    }
+    .weapon-image-button:hover { transform:scale(1.06); box-shadow:0 0 14px rgba(0,229,255,.55); }
+    .weapon-image-button:focus-visible { outline:2px solid #ffd700; outline-offset:3px; }
+    .weapon-picker-backdrop {
+        display:none; position:fixed; inset:0; z-index:9999;
+        background:rgba(0,0,0,.78); align-items:center; justify-content:center; padding:18px;
+    }
+    .weapon-picker-backdrop.is-open { display:flex; }
+    .weapon-picker {
+        width:min(440px,100%); background:#1e1e26; border:1px solid #444454;
+        border-radius:12px; padding:18px; box-shadow:0 16px 50px rgba(0,0,0,.65);
+    }
+    .weapon-picker-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .weapon-picker-head h3 { margin:0; color:#00e5ff; font-size:1.05rem; }
+    .weapon-picker-close {
+        border:1px solid #555; background:#30303b; color:#eee; border-radius:7px;
+        padding:5px 11px; cursor:pointer; font:inherit;
+    }
+    .weapon-picker-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+    .weapon-choice {
+        aspect-ratio:1; padding:0; border:2px solid #444; border-radius:7px;
+        background-color:#09090d; background-image:var(--weapon-sprite);
+        background-size:500% 400%; background-repeat:no-repeat; cursor:pointer;
+        min-width:0;
+    }
+    .weapon-choice:hover { border-color:#00e5ff; transform:scale(1.04); }
+    .weapon-choice:focus-visible { outline:2px solid #ffd700; outline-offset:2px; }
+    .weapon-choice[aria-pressed="true"] { border-color:#ffd700; box-shadow:0 0 0 1px #ffd700; }
+    .weapon-choice-item { display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; }
+    .weapon-choice-name {
+        color:#c8c8d8; font-size:.66rem; line-height:1.15; text-align:center;
+        word-break:break-all; max-width:100%; user-select:none;
+    }
+    .weapon-choice-item .weapon-choice { width:100%; }
+    .weapon-picker-selected { color:#ffd700; font-size:.86rem; font-weight:500; margin:10px 0 0; }
+    .weapon-picker-hint { color:#a0a0b0; font-size:.82rem; margin:8px 0 0; }
+
     /* 屬性槽位 */
     .slots-container {
         display: flex;
@@ -539,9 +581,9 @@
     <!-- 左側：武器面板 -->
     <div class="weapon-panel">
         <div class="panel-header">
-            <img src="https://raw.githubusercontent.com/add1010751/undead-dragon/refs/heads/main/%E6%AD%BB%E9%BE%8D%E6%AD%A6%E5%99%A8.jpg" class="item-image" alt="裝備圖片">
+            <button type="button" class="item-image weapon-image-button" id="weaponImageButton" aria-label="點擊更換武器" title="點擊更換武器"></button>
             <div class="item-info">
-                <h2>死龍遺言</h2>
+                <h2 id="weaponTitle">死龍遺言-滅世雙刀</h2>
                 <span>屬性變更模擬</span>
             </div>
         </div>
@@ -659,6 +701,20 @@
     <div>累積瀏覽：<span id="busuanzi_page_uv">載入中...</span></div>
     <div>最後更新日期：2026/12/29</div>
 </div>
+
+
+<div class="weapon-picker-backdrop" id="weaponPickerBackdrop" role="dialog" aria-modal="true" aria-labelledby="weaponPickerTitle">
+  <div class="weapon-picker">
+    <div class="weapon-picker-head">
+      <h3 id="weaponPickerTitle">選擇要更換的武器</h3>
+      <button type="button" class="weapon-picker-close" id="weaponPickerClose">關閉</button>
+    </div>
+    <div class="weapon-picker-grid" id="weaponPickerGrid"></div>
+    <p class="weapon-picker-selected" id="weaponPickerSelected">目前武器：死龍遺言-滅世雙刀</p>
+    <p class="weapon-picker-hint">點擊任一圖片即可套用；按 Esc 或點擊空白處可關閉。</p>
+  </div>
+</div>
+<style>:root { --weapon-sprite: url("https://github.com/add1010751/undead-dragon/blob/main/%E6%AD%BB%E9%BE%8D%E6%AD%A6%E5%99%A8%E7%B6%9C%E5%90%88.png?raw=true"); }</style>
 
 <script>
 // --- 匯率邏輯開始 ---
@@ -1096,5 +1152,113 @@ initCalc();
     });
 })();
 </script>
+
+<script>
+(() => {
+    const sprite = getComputedStyle(document.documentElement).getPropertyValue('--weapon-sprite').trim();
+    const trigger = document.getElementById('weaponImageButton');
+    const backdrop = document.getElementById('weaponPickerBackdrop');
+    const grid = document.getElementById('weaponPickerGrid');
+    const closeButton = document.getElementById('weaponPickerClose');
+    const selectedLabel = document.getElementById('weaponPickerSelected');
+    if (!trigger || !backdrop || !grid) return;
+
+    const weaponNames = [
+        '死龍遺言-滅世大劍',
+        '死龍遺言-滅世魔杖',
+        '死龍遺言-滅世弓',
+        '死龍遺言-滅世彎刀',
+        '死龍遺言-滅世核心',
+        '死龍遺言-滅世鐵砲',
+        '死龍遺言-滅世長槍',
+        '死龍遺言-滅世重劍',
+        '死龍遺言-滅世迪納摩',
+        '死龍遺言-滅世雙重武器',
+        '死龍遺言-滅世槍組',
+        '死龍遺言-滅世鐘擺',
+        '死龍遺言-滅世迷鏡',
+        '死龍遺言-滅世鐮刀',
+        '死龍遺言-滅世冰斧',
+        '死龍遺言-滅世雙刀'
+    ];
+
+    let selectedIndex = 15; // 預設顯示為雙刀
+    const positions = [];
+    for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 5; col++) {
+            if (row === 3 && col > 0) continue;
+            positions.push({ row, col });
+        }
+    }
+
+    function applyWeapon(index) {
+        const pos = positions[index];
+        const name = weaponNames[index];
+        selectedIndex = index;
+        trigger.style.backgroundImage = sprite;
+        trigger.style.backgroundSize = '500% 400%';
+        trigger.style.backgroundRepeat = 'no-repeat';
+        trigger.style.backgroundPosition = `${pos.col * 25}% ${pos.row * (100 / 3)}%`;
+        trigger.setAttribute('title', `${name}（點擊更換武器）`);
+        trigger.setAttribute('aria-label', `目前武器：${name}，點擊更換武器`);
+        const titleEl = document.getElementById('weaponTitle');
+        if (titleEl) titleEl.textContent = name;
+        if (selectedLabel) selectedLabel.textContent = `目前武器：${name}`;
+        grid.querySelectorAll('.weapon-choice').forEach((item, i) =>
+            item.setAttribute('aria-pressed', String(i === selectedIndex))
+        );
+    }
+
+    positions.forEach((pos, index) => {
+        const name = weaponNames[index];
+        const shortName = name.replace('死龍遺言-滅世', '');
+        const item = document.createElement('div');
+        item.className = 'weapon-choice-item';
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'weapon-choice';
+        button.setAttribute('title', name);
+        button.setAttribute('aria-label', name);
+        button.setAttribute('aria-pressed', String(index === selectedIndex));
+        button.style.backgroundImage = sprite;
+        button.style.backgroundPosition = `${pos.col * 25}% ${pos.row * (100 / 3)}%`;
+        button.addEventListener('click', () => {
+            applyWeapon(index);
+            closePicker();
+        });
+
+        const caption = document.createElement('span');
+        caption.className = 'weapon-choice-name';
+        caption.textContent = shortName;
+        caption.setAttribute('title', name);
+
+        item.appendChild(button);
+        item.appendChild(caption);
+        grid.appendChild(item);
+    });
+
+    // 初始化套用預設武器（死龍遺言-滅世雙刀）
+    applyWeapon(selectedIndex);
+
+    function openPicker() {
+        backdrop.classList.add('is-open');
+        closeButton.focus();
+    }
+    function closePicker() {
+        backdrop.classList.remove('is-open');
+        trigger.focus();
+    }
+    trigger.addEventListener('click', openPicker);
+    closeButton.addEventListener('click', closePicker);
+    backdrop.addEventListener('click', event => {
+        if (event.target === backdrop) closePicker();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && backdrop.classList.contains('is-open')) closePicker();
+    });
+})();
+</script>
+
 </body>
 </html>
