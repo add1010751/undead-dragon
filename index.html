@@ -7,6 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/webp"
       href="https://github.com/add1010751/undead-dragon/blob/main/%E6%A0%B8%E5%BF%83%E5%82%99%E4%BB%BD%E6%A8%A1%E7%B5%84.png?raw=true">
+<script>
+try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
 <style>
     :root {
         --bg-color: #121218;
@@ -150,7 +153,7 @@
         transition: all 0.2s;
         min-height: 50px;
     }
-    
+
     .option-slot:hover {
         border-color: #555;
     }
@@ -219,28 +222,28 @@
 
     .stat-row:last-child { margin-bottom: 0; }
 
-    .stat-label { 
-        color: var(--text-sub); 
+    .stat-label {
+        color: var(--text-sub);
         display: flex;
         align-items: center;
         gap: 5px;
     }
-    
-    .stat-value { 
-        font-weight: bold; 
+
+    .stat-value {
+        font-weight: bold;
         color: #fff;
         font-family: 'Consolas', monospace;
     }
 
     .stat-value.highlight { color: var(--accent-color); font-size: 1.1rem; }
-    
+
     /* 匯率顯示樣式 */
     .rate-info {
         font-size: 0.75rem;
         color: #666;
         font-weight: normal;
     }
-    
+
     /* 設定區 */
     .settings-row {
         display: flex;
@@ -366,7 +369,7 @@
         box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
         border-radius: 12px;
         padding: 15px 30px;
-        margin-bottom: 20px;
+        margin-bottom: 14px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -389,11 +392,69 @@
         text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
     }
 
+    .calc-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .calc-layout-switch {
+        display: inline-flex;
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 3px;
+        gap: 3px;
+    }
+
+    .calc-layout-btn {
+        width: 36px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: var(--text-sub);
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+    }
+
+    .calc-layout-btn svg {
+        width: 17px;
+        height: 17px;
+        display: block;
+    }
+
+    .calc-layout-btn:hover {
+        color: var(--text-main);
+    }
+
+    .calc-layout-btn[aria-pressed="true"] {
+        background: var(--slot-bg);
+        color: var(--primary-color);
+        box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.45);
+    }
+
+    .calc-layout-btn:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+
     #calc-options {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
         gap: 15px;
         width: 100%;
+    }
+
+    #calc-options.is-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
     }
 
     .calc-option-card {
@@ -403,7 +464,7 @@
         padding: 12px;
         display: flex;
         flex-direction: column;
-        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background-color 0.2s;
     }
 
     .calc-option-card:hover {
@@ -459,6 +520,89 @@
 
     .calc-option-card select:focus-visible, .accordion-toggle-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
 
+    /* 行列模式：隱藏式下拉選單，選擇範圍擴大到整個方框 */
+    #calc-options.is-list .calc-option-card {
+        position: relative;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 16px;
+        cursor: pointer;
+    }
+
+    #calc-options.is-list .calc-option-card:hover {
+        border-color: var(--primary-color);
+        background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    #calc-options.is-list .calc-option-card.active {
+        background-color: rgba(0, 229, 255, 0.08);
+    }
+
+    #calc-options.is-list .calc-option-card:has(.calc-select:focus-visible) {
+        outline: 2px solid var(--primary-color);
+        outline-offset: -2px;
+    }
+
+    #calc-options.is-list .calc-option-label {
+        margin-bottom: 0;
+        flex: 1;
+        pointer-events: none;
+    }
+
+    #calc-options.is-list .calc-select-wrapper {
+        position: static;
+        flex-shrink: 0;
+    }
+
+    #calc-options.is-list .calc-select-wrapper::after {
+        display: none;
+    }
+
+    .calc-value-display {
+        display: none;
+    }
+
+    #calc-options.is-list .calc-value-display {
+        display: flex;
+        align-items: center;
+        font-size: 0.92rem;
+        color: var(--text-sub);
+        font-weight: 500;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    #calc-options.is-list .calc-option-card.active .calc-value-display {
+        color: var(--primary-color);
+        font-weight: bold;
+    }
+
+    #calc-options.is-list .calc-value-display::after {
+        content: '▼';
+        font-size: 0.7rem;
+        color: #888;
+        margin-left: 8px;
+    }
+
+    #calc-options.is-list .calc-select {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 2;
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    #calc-options.is-list .calc-select option {
+        background-color: var(--panel-bg);
+        color: var(--text-main);
+    }
+
     .score-cards-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -505,19 +649,20 @@
         font-family: 'Consolas', monospace;
     }
 
-    
-
-
-
-
-
-
-
     /* RWD */
     @media (max-width: 768px) {
         .container { grid-template-columns: 1fr; }
         .weapon-panel { min-height: auto; }
         .score-cards-grid, #calc-options { grid-template-columns: 1fr; }
+        #calc-options.is-list .calc-option-card {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+        }
+        #calc-options.is-list .calc-value-display {
+            justify-content: space-between;
+            white-space: normal;
+        }
     }
     /* ===== 上方導覽列與底部資訊 ===== */
     .top-nav { --n-bg: #1e1e26; --n-card: #2a2a35; --n-line: #333340; --n-ink: #e0e0e0; --n-hi: #00e5ff;
@@ -545,12 +690,53 @@
     body { justify-content: flex-start; }
     .top-nav { margin: -20px -20px 24px; }
     .site-footer { max-width: 900px; }
+    /* ===== 角落按鈕：淺色模式 / 靜音 ===== */
+    .top-nav-inner { align-items: center; gap: 8px; }
+    .top-nav-links { flex: 1; min-width: 0; }
+    .top-nav .corner-btn { flex-shrink: 0; min-width: 44px; height: 44px; margin: 0; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 4px;
+        border: 1px solid var(--n-line); border-radius: 8px; background: var(--n-card); color: var(--n-ink); font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+    .top-nav .corner-btn:hover { border-color: var(--n-hi); }
+    @media (max-width: 768px) {
+        .top-nav-inner { display: grid; grid-template-columns: auto 1fr auto; }
+        .top-nav .corner-btn { height: 36px; }
+        .top-nav-links { grid-column: 1 / -1; grid-row: 2; }
+        #mute-toggle { grid-column: 3; grid-row: 1; }
+    }
+
+    /* ===== 淺色模式 ===== */
+    :root[data-theme="light"] {
+        --bg-color: #f2f3f7; --panel-bg: #ffffff; --slot-bg: #eceef4; --border-color: #d5d7e0;
+        --primary-color: #00738a; --accent-color: #8a6200; --text-main: #1e1e26; --text-sub: #555568;
+        --max-stat-color: #0277bd; --min-stat-color: #6b6b6b; color-scheme: light;
+    }
+    :root[data-theme="light"] .top-nav { --n-bg: #ffffff; --n-card: #eceef4; --n-line: #d5d7e0; --n-ink: #1e1e26; --n-hi: #00738a; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    :root[data-theme="light"] :is(.weapon-panel, .score-accordion-panel) { box-shadow: 0 5px 18px rgba(0,0,0,0.08); }
+    :root[data-theme="light"] :is(.stat-value, #calc-total, .score-rule-val, .calc-select-wrapper select) { color: var(--text-main); }
+    :root[data-theme="light"] .stat-value.highlight { color: var(--accent-color); }
+    :root[data-theme="light"] :is(.settings-row, .accordion-content) { background: rgba(0,0,0,0.04); }
+    :root[data-theme="light"] .calc-score-board { background: var(--panel-bg); }
+    :root[data-theme="light"] .calc-layout-switch { background: var(--panel-bg); }
+    :root[data-theme="light"] .calc-layout-btn[aria-pressed="true"] { background: var(--slot-bg); box-shadow: inset 0 0 0 1px rgba(0, 115, 138, 0.45); }
+    :root[data-theme="light"] .calc-select-wrapper select { border-color: var(--border-color); }
+    :root[data-theme="light"] .score-card-header { border-bottom-color: var(--border-color); }
+    :root[data-theme="light"] .option-slot:hover { border-color: #aaa; }
+    :root[data-theme="light"] .btn-roll { color: #fff; background: linear-gradient(135deg, #00738a, #0277bd); }
+    :root[data-theme="light"] .btn-search:hover { background: #dfe2ea; color: var(--text-main); }
+    :root[data-theme="light"] .btn-reset:hover { background: rgba(0,0,0,0.05); color: var(--text-main); border-color: #888; }
+    :root[data-theme="light"] :is(.rate-info, #rate-display) { filter: brightness(0.65); }
+    :root[data-theme="light"] .site-footer { color: #5f5f6b; }
+    :root[data-theme="light"] .weapon-picker { background: #ffffff; border-color: #d5d7e0; }
+    :root[data-theme="light"] .weapon-picker-head h3 { color: var(--primary-color); }
+    :root[data-theme="light"] .weapon-picker-close { background: #eceef4; color: #1e1e26; border-color: #d5d7e0; }
+    :root[data-theme="light"] :is(.weapon-choice-name, .weapon-picker-hint) { color: var(--text-sub); }
+    :root[data-theme="light"] .weapon-picker-selected { color: var(--accent-color); }
 </style>
 </head>
 <body>
 
 <div class="top-nav" id="top-nav">
     <div class="top-nav-inner">
+        <button type="button" class="corner-btn" id="theme-toggle"></button>
         <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="top-nav-links" aria-label="展開連結選單">▾</button>
         <nav class="top-nav-links" id="top-nav-links" aria-label="其他模擬器與機率來源">
             <a class="nav-link-card" href="https://m.elsword.nexon.com/news/probability/310" target="_blank" rel="noopener noreferrer">
@@ -574,6 +760,7 @@
                 <span>冰機模擬</span>
             </a>
         </nav>
+        <button type="button" class="corner-btn" id="mute-toggle"></button>
     </div>
 </div>
 
@@ -604,7 +791,7 @@
 
     <!-- 右側：控制面板 -->
     <div class="control-panel">
-        
+
         <!-- 數據統計 -->
         <div class="stats-card">
             <div class="stat-row">
@@ -683,7 +870,32 @@
             <div class="calc-score-label">計算機總分 (Total Score)</div>
             <div id="calc-total">0.0</div>
         </div>
-        
+
+        <div class="calc-toolbar">
+            <div class="calc-layout-switch" role="group" aria-label="計算機格子顯示方式">
+                <button type="button" class="calc-layout-btn" id="calcLayoutGridBtn" data-layout="grid" aria-pressed="true" aria-label="網格顯示" title="網格顯示">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <rect x="1.5" y="1.5" width="3.5" height="3.5" rx="0.7"/>
+                        <rect x="6.25" y="1.5" width="3.5" height="3.5" rx="0.7"/>
+                        <rect x="11" y="1.5" width="3.5" height="3.5" rx="0.7"/>
+                        <rect x="1.5" y="6.25" width="3.5" height="3.5" rx="0.7"/>
+                        <rect x="6.25" y="6.25" width="3.5" height="3.5" rx="0.7"/>
+                        <rect x="11" y="6.25" width="3.5" height="3.5" rx="0.7"/>
+                        <rect x="1.5" y="11" width="3.5" height="3.5" rx="0.7"/>
+                        <rect x="6.25" y="11" width="3.5" height="3.5" rx="0.7"/>
+                        <rect x="11" y="11" width="3.5" height="3.5" rx="0.7"/>
+                    </svg>
+                </button>
+                <button type="button" class="calc-layout-btn" id="calcLayoutListBtn" data-layout="list" aria-pressed="false" aria-label="行列顯示" title="行列顯示">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <rect x="1.5" y="2.25" width="13" height="2.3" rx="0.7"/>
+                        <rect x="1.5" y="6.85" width="13" height="2.3" rx="0.7"/>
+                        <rect x="1.5" y="11.45" width="13" height="2.3" rx="0.7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
         <div id="calc-options">
             <!-- 下拉選單卡片將由 JavaScript 動態生成 -->
         </div>
@@ -699,7 +911,7 @@
 <!-- 底部來源超連結 -->
 <div class="site-footer">
     <div>累積瀏覽：<span id="busuanzi_page_uv">載入中...</span></div>
-    <div>最後更新日期：2026/12/29</div>
+    <div>最後更新日期：2026/12/30</div>
 </div>
 
 
@@ -726,7 +938,7 @@ async function fetchExchangeRate() {
         // 使用公開免費 API 獲取 HKD 基礎匯率
         const response = await fetch('https://open.er-api.com/v6/latest/HKD');
         const data = await response.json();
-        
+
         if (data && data.rates && data.rates.TWD) {
             hkdToTwdRate = data.rates.TWD;
             rateDisplay.textContent = `(1:${hkdToTwdRate.toFixed(2)})`;
@@ -899,14 +1111,14 @@ function wrapAction(action) {
 function updateStatsUI(count, score) {
     document.getElementById('click-count').textContent = count;
     document.getElementById('total-score').textContent = score.toFixed(1);
-    
+
     // ED 計算
     const edCost = (count * 0.2);
     document.getElementById('click2-count').textContent = edCost.toFixed(1) + " 億";
-    
+
     // 台幣計算
     const multiplier = parseFloat(document.getElementById('ed-multiplier').value) || 5;
-    const twd = (edCost / multiplier * 100); 
+    const twd = (edCost / multiplier * 100);
     document.getElementById('ed-twd').textContent = Math.round(twd).toLocaleString();
 
     // 港幣計算 (使用 API 獲取的匯率)
@@ -942,8 +1154,15 @@ function formatOptionDisplay(name, value) {
     return `${name} : ${value}%`;
 }
 
+// 靜音狀態（會記住選擇）
+let isMuted = false;
+try { isMuted = localStorage.getItem('muted') === '1'; } catch (e) {}
+
 // 核心邏輯 - 單次變換
 function getRandomOptions() {
+	const ClickSOUNDS = "https://github.com/add1010751/Elsword_Strengthen/raw/refs/heads/main/%E9%9F%B3%E6%95%88/%E9%BB%9E%E6%93%8A.mp3";
+	if (!isMuted) new Audio(ClickSOUNDS).play().catch(() => {});
+
     let selected = [];
     let resultDiv = document.getElementById('result');
     resultDiv.innerHTML = '';
@@ -960,14 +1179,14 @@ function getRandomOptions() {
         val = opt[3] ? parseFloat(val.toFixed(1)) : Math.round(val);
         let score = getScore(opt[0], val);
         totalScore += score;
-        
+
         let div = document.createElement('div');
         div.className = "option-slot";
-        
+
         let colorStyle = "";
         if (val === opt[1]) colorStyle = "color: var(--min-stat-color);";
         else if (val === opt[2]) colorStyle = "color: var(--max-stat-color); text-shadow: 0 0 5px rgba(79, 195, 247, 0.5);";
-        
+
         div.innerHTML = `
             <span class="option-name" style="${colorStyle}">${formatOptionDisplay(opt[0], val)}</span>
             <span class="score-tag">${score} 分</span>
@@ -981,6 +1200,8 @@ function getRandomOptions() {
 
 // 核心邏輯 - 搜尋
 function findCustomTargetOptions() {
+	const ClickSOUNDS = "https://github.com/add1010751/Elsword_Strengthen/raw/refs/heads/main/%E9%9F%B3%E6%95%88/%E9%BB%9E%E6%93%8A.mp3";
+	if (!isMuted) new Audio(ClickSOUNDS).play().catch(() => {});
     const targetScore = parseFloat(document.getElementById('target-score').value);
     // 4 個不同屬性可達到的最高總分
     const maxScore = [...new Set(scoreTable.map(row => row[0]))]
@@ -994,11 +1215,11 @@ function findCustomTargetOptions() {
     }
     clickCount = 0;
     let localSearchCount = 0;
-    
+
     while (true) {
         localSearchCount++;
         let selected = [];
-        
+
         while (selected.length < 4) selected.push(weightedRandom(selected));
 
         let totalScore = 0;
@@ -1039,9 +1260,11 @@ function findCustomTargetOptions() {
 }
 
 function resetSimulation() {
+	const ClickSOUNDS = "https://github.com/add1010751/Elsword_Strengthen/raw/refs/heads/main/%E9%9F%B3%E6%95%88/%E9%BB%9E%E6%93%8A.mp3";
+	if (!isMuted) new Audio(ClickSOUNDS).play().catch(() => {});
     clickCount = 0;
     updateStatsUI(0, 0);
-    
+
     const resultDiv = document.getElementById('result');
     resultDiv.innerHTML = `
         <div class="option-slot"><span style="color:var(--text-sub)">尚未鑑定</span></div>
@@ -1075,6 +1298,19 @@ function toggleCalcMenu() {
     document.getElementById('calc-accordion-arrow').textContent = open ? '▲' : '▼';
 }
 
+function setCalcLayout(layout) {
+    const mode = layout === 'list' ? 'list' : 'grid';
+    const container = document.getElementById('calc-options');
+    const gridBtn = document.getElementById('calcLayoutGridBtn');
+    const listBtn = document.getElementById('calcLayoutListBtn');
+
+    container.classList.toggle('is-list', mode === 'list');
+    gridBtn.setAttribute('aria-pressed', String(mode === 'grid'));
+    listBtn.setAttribute('aria-pressed', String(mode === 'list'));
+
+    try { localStorage.setItem('calcLayout', mode); } catch (e) {}
+}
+
 function initCalc() {
     const container = document.getElementById('calc-options');
     calcItems.forEach(([key, title]) => {
@@ -1083,24 +1319,45 @@ function initCalc() {
         card.innerHTML = `
             <label class="calc-option-label">${title}</label>
             <div class="calc-select-wrapper">
+                <div class="calc-value-display">點擊選擇數值...</div>
                 <select class="calc-select" aria-label="${title}">
                     <option value="">請選擇數值...</option>
                 </select>
             </div>`;
         const select = card.querySelector('select');
+        const display = card.querySelector('.calc-value-display');
+
         scoreTable.filter(row => row[0] === key).forEach(([, value, score]) => {
             select.add(new Option(`${value} ➜ ${score} 分`, score));
         });
+
         select.addEventListener('change', () => {
-            card.classList.toggle('active', select.value !== '');
+            const hasValue = select.value !== '';
+            card.classList.toggle('active', hasValue);
+            display.textContent = hasValue
+                ? select.options[select.selectedIndex].text
+                : '點擊選擇數值...';
             calcTotalScore();
         });
         container.appendChild(card);
     });
 
+    document.getElementById('calcLayoutGridBtn').addEventListener('click', () => setCalcLayout('grid'));
+    document.getElementById('calcLayoutListBtn').addEventListener('click', () => setCalcLayout('list'));
+
+    let savedLayout = 'grid';
+    try {
+        const stored = localStorage.getItem('calcLayout');
+        if (stored === 'list' || stored === 'grid') savedLayout = stored;
+    } catch (e) {}
+    setCalcLayout(savedLayout);
+
     document.getElementById('calcResetBtn').onclick = () => {
-        document.querySelectorAll('.calc-select').forEach(sel => sel.value = '');
-        document.querySelectorAll('.calc-option-card').forEach(card => card.classList.remove('active'));
+        document.querySelectorAll('.calc-option-card').forEach(card => {
+            card.classList.remove('active');
+            card.querySelector('.calc-select').value = '';
+            card.querySelector('.calc-value-display').textContent = '點擊選擇數值...';
+        });
         calcTotalScore();
     };
 }
@@ -1260,5 +1517,33 @@ initCalc();
 })();
 </script>
 
+<script>
+(() => {
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const muteBtn = document.getElementById('mute-toggle');
+    const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
+    function show() {
+        const light = root.dataset.theme === 'light';
+        themeBtn.textContent = light ? '🌙 深色' : '☀️ 淺色';
+        themeBtn.setAttribute('aria-label', light ? '切換為深色網頁' : '切換為淺色網頁');
+        muteBtn.textContent = isMuted ? '🔇 靜音' : '🔊 音效';
+        muteBtn.setAttribute('aria-label', '靜音');
+        muteBtn.setAttribute('aria-pressed', String(isMuted));
+    }
+    themeBtn.addEventListener('click', () => {
+        const light = root.dataset.theme !== 'light';
+        if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+        save('theme', light ? 'light' : 'dark');
+        show();
+    });
+    muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        save('muted', isMuted ? '1' : '0');
+        show();
+    });
+    show();
+})();
+</script>
 </body>
 </html>
